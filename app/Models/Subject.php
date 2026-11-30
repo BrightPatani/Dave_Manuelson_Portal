@@ -5,10 +5,12 @@ namespace App\Models;
 use App\Enums\SubjectSection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Subject extends Model
 {
     protected $fillable = ['name', 'code', 'section'];
+    use HasFactory;
 
     protected function casts(): array
     {

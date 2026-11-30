@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
-            $table->string('matric_number')->unique();
+            $table->string('admission_number')->unique();
             $table->string('full_name');
             $table->foreignId('school_class_id')->constrained()->restrictOnDelete();
             $table->boolean('is_active')->default(true);

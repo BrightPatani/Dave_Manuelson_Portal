@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Student extends Model
 {
-    protected $fillable = ['matric_number', 'full_name', 'school_class_id', 'is_active'];
+    protected $fillable = ['admission_number', 'full_name', 'school_class_id', 'is_active'];
+    use HasFactory;
 
     protected function casts(): array
     {

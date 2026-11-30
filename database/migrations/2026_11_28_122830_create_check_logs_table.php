@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('scratch_card_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('student_id')->nullable()->constrained()->nullOnDelete();
-            $table->string('matric_entered', 50)->nullable();
+            $table->string('admission_number_entered', 50)->nullable();
             $table->string('ip_address', 45)->nullable()->index();
             $table->boolean('successful')->default(false);
             $table->string('failure_reason', 100)->nullable();

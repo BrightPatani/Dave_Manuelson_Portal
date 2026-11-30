@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CheckLog extends Model
 {
     protected $fillable = [
-        'scratch_card_id', 'student_id', 'matric_entered',
+        'scratch_card_id', 'student_id', 'admission_number_entered',
         'ip_address', 'successful', 'failure_reason',
     ];
 
