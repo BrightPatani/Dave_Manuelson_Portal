@@ -1,0 +1,40 @@
+<?php
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\SchoolClassController;
+use App\Http\Controllers\Admin\SectionSettingController;
+use App\Http\Controllers\Admin\SessionTermController;
+use App\Http\Controllers\Admin\SubjectController;
+use Illuminate\Support\Facades\Route;
+
+// Dashboard
+Route::get('/', DashboardController::class)->name('dashboard');
+
+// Score settings by section
+Route::get('sections', [SectionSettingController::class, 'edit'])->name('sections.edit');
+Route::put('sections', [SectionSettingController::class, 'update'])->name('sections.update');
+
+// Classes
+Route::get('classes', [SchoolClassController::class, 'index'])->name('classes.index');
+Route::get('classes/create', [SchoolClassController::class, 'create'])->name('classes.create');
+Route::post('classes', [SchoolClassController::class, 'store'])->name('classes.store');
+Route::get('classes/{school_class}/edit', [SchoolClassController::class, 'edit'])->name('classes.edit');
+Route::put('classes/{school_class}', [SchoolClassController::class, 'update'])->name('classes.update');
+Route::delete('classes/{school_class}', [SchoolClassController::class, 'destroy'])->name('classes.destroy');
+
+// Subjects
+Route::get('subjects', [SubjectController::class, 'index'])->name('subjects.index');
+Route::get('subjects/create', [SubjectController::class, 'create'])->name('subjects.create');
+Route::post('subjects', [SubjectController::class, 'store'])->name('subjects.store');
+Route::get('subjects/{subject}/edit', [SubjectController::class, 'edit'])->name('subjects.edit');
+Route::put('subjects/{subject}', [SubjectController::class, 'update'])->name('subjects.update');
+Route::delete('subjects/{subject}', [SubjectController::class, 'destroy'])->name('subjects.destroy');
+
+// Sessions and terms
+Route::get('terms', [SessionTermController::class, 'index'])->name('terms.index');
+Route::get('terms/create', [SessionTermController::class, 'create'])->name('terms.create');
+Route::post('terms', [SessionTermController::class, 'store'])->name('terms.store');
+Route::get('terms/{session_term}/edit', [SessionTermController::class, 'edit'])->name('terms.edit');
+Route::put('terms/{session_term}', [SessionTermController::class, 'update'])->name('terms.update');
+Route::post('terms/{session_term}/activate', [SessionTermController::class, 'activate'])->name('terms.activate');
+Route::delete('terms/{session_term}', [SessionTermController::class, 'destroy'])->name('terms.destroy');
