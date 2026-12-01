@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\SchoolClassController;
 use App\Http\Controllers\Admin\SectionSettingController;
 use App\Http\Controllers\Admin\SessionTermController;
 use App\Http\Controllers\Admin\SubjectController;
+use App\Http\Controllers\Admin\TeacherController;
 use Illuminate\Support\Facades\Route;
 
 // Dashboard
@@ -38,3 +39,12 @@ Route::get('terms/{session_term}/edit', [SessionTermController::class, 'edit'])-
 Route::put('terms/{session_term}', [SessionTermController::class, 'update'])->name('terms.update');
 Route::post('terms/{session_term}/activate', [SessionTermController::class, 'activate'])->name('terms.activate');
 Route::delete('terms/{session_term}', [SessionTermController::class, 'destroy'])->name('terms.destroy');
+
+// Teachers
+Route::get('teachers', [TeacherController::class, 'index'])->name('teachers.index');
+Route::get('teachers/create', [TeacherController::class, 'create'])->name('teachers.create');
+Route::post('teachers', [TeacherController::class, 'store'])->name('teachers.store');
+Route::get('teachers/{teacher}/edit', [TeacherController::class, 'edit'])->name('teachers.edit');
+Route::put('teachers/{teacher}', [TeacherController::class, 'update'])->name('teachers.update');
+Route::post('teachers/{teacher}/reset-password', [TeacherController::class, 'resetPassword'])->name('teachers.reset-password');
+Route::post('teachers/{teacher}/toggle-active', [TeacherController::class, 'toggleActive'])->name('teachers.toggle-active');
