@@ -18,6 +18,7 @@
                         <x-nav-link :href="route('admin.terms.index')" :active="request()->routeIs('admin.terms.*')">Terms</x-nav-link>
                         <x-nav-link :href="route('admin.sections.edit')" :active="request()->routeIs('admin.sections.*')">Scores</x-nav-link>
                         <x-nav-link :href="route('admin.teachers.index')" :active="request()->routeIs('admin.teachers.*')">Teachers</x-nav-link>
+                        <x-nav-link :href="route('admin.students.index')" :active="request()->routeIs('admin.students.*')">Students</x-nav-link>
                     @endrole
                 </div>
             </div>

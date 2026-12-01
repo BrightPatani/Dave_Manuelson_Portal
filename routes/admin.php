@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\SectionSettingController;
 use App\Http\Controllers\Admin\SessionTermController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\TeacherController;
+use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\StudentImportController;
 use Illuminate\Support\Facades\Route;
 
 // Dashboard
@@ -48,3 +50,11 @@ Route::get('teachers/{teacher}/edit', [TeacherController::class, 'edit'])->name(
 Route::put('teachers/{teacher}', [TeacherController::class, 'update'])->name('teachers.update');
 Route::post('teachers/{teacher}/reset-password', [TeacherController::class, 'resetPassword'])->name('teachers.reset-password');
 Route::post('teachers/{teacher}/toggle-active', [TeacherController::class, 'toggleActive'])->name('teachers.toggle-active');
+
+// Students
+Route::get('students', [StudentController::class, 'index'])->name('students.index');
+Route::get('students/import', [StudentImportController::class, 'create'])->name('students.import.create');
+Route::post('students/import', [StudentImportController::class, 'store'])->name('students.import.store');
+Route::get('students/import/template', [StudentImportController::class, 'template'])->name('students.import.template');
+Route::get('students/import/{upload_log}', [StudentImportController::class, 'show'])->name('students.import.show');
+Route::get('students/import/{upload_log}/errors', [StudentImportController::class, 'errors'])->name('students.import.errors');
