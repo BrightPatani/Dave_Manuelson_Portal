@@ -2,8 +2,12 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">Teachers</h2>
-            <a href="{{ route('admin.teachers.create') }}" class="text-sm text-indigo-600 underline">New teacher</a>
-        </div>
+            <div class="flex gap-4 text-sm">
+                <a href="{{ route('admin.class-teachers.edit') }}" class="text-indigo-600 underline">Class teachers (primary)</a>
+                <a href="{{ route('admin.assignments.index') }}" class="text-indigo-600 underline">Subject teachers (secondary)</a>
+                <a href="{{ route('admin.teachers.create') }}" class="text-indigo-600 underline">New teacher</a>
+            </div> //changes can be made here based on wrong copy and paste from phase 3 step 11
+        </div> 
     </x-slot>
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">

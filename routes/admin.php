@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\StudentImportController;
+use App\Http\Controllers\Admin\AssignmentController;
+use App\Http\Controllers\Admin\classTeacherController;
 use Illuminate\Support\Facades\Route;
 
 // Dashboard
@@ -58,3 +60,12 @@ Route::post('students/import', [StudentImportController::class, 'store'])->name(
 Route::get('students/import/template', [StudentImportController::class, 'template'])->name('students.import.template');
 Route::get('students/import/{upload_log}', [StudentImportController::class, 'show'])->name('students.import.show');
 Route::get('students/import/{upload_log}/errors', [StudentImportController::class, 'errors'])->name('students.import.errors');
+
+// Class teachers (primary)
+Route::get('class-teachers', [ClassTeacherController::class, 'edit'])->name('class-teachers.edit');
+Route::put('class-teachers', [ClassTeacherController::class, 'update'])->name('class-teachers.update');
+
+// Subject teachers (secondary)
+Route::get('assignments', [AssignmentController::class, 'index'])->name('assignments.index');
+Route::put('assignments/classes/{school_class}', [AssignmentController::class, 'updateClass'])->name('assignments.update-class');
+Route::post('assignments/bulk', [AssignmentController::class, 'bulk'])->name('assignments.bulk');
