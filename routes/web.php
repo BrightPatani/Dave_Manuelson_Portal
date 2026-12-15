@@ -2,15 +2,23 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Enums\RoleName;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::get('/dashboard', function () {
-    if (auth()->user()->hasRole('admin')) {
+    $user = auth()->user();
+
+    if ($user->hasRole(RoleName::Admin->value)) {
         return redirect()->route('admin.dashboard');
     }
+
+    if ($user->hasAnyRole(array_map(fn (RoleName $r) => $r->value, RoleName::teacherRoles()))) {
+        return redirect()->route('teacher.dashboard');
+    }
+
     return view('dashboard');
 })->middleware(['auth'])->name('dashboard');
 

@@ -20,6 +20,9 @@
                         <x-nav-link :href="route('admin.teachers.index')" :active="request()->routeIs('admin.teachers.*')">Teachers</x-nav-link>
                         <x-nav-link :href="route('admin.students.index')" :active="request()->routeIs('admin.students.*')">Students</x-nav-link>
                     @endrole
+                    @hasanyrole('primary_class_teacher|secondary_subject_teacher')
+                        <x-nav-link :href="route('teacher.dashboard')" :active="request()->routeIs('teacher.*')">My classes</x-nav-link>
+                    @endhasanyrole
                 </div>
             </div>
 
