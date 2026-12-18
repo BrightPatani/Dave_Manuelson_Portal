@@ -22,13 +22,13 @@
             <div class="bg-white shadow sm:rounded-lg overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead class="bg-gray-50 text-left text-gray-600">
-                        <tr><th class="px-4 py-3">#</th><th class="px-4 py-3">Matric number</th><th class="px-4 py-3">Name</th></tr>
+                        <tr><th class="px-4 py-3">#</th><th class="px-4 py-3">admission number</th><th class="px-4 py-3">Name</th></tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         @forelse ($students as $student)
                             <tr>
                                 <td class="px-4 py-3">{{ $loop->iteration }}</td>
-                                <td class="px-4 py-3 font-mono">{{ $student->matric_number }}</td>
+                                <td class="px-4 py-3 font-mono">{{ $student->admission_number }}</td>
                                 <td class="px-4 py-3">{{ $student->full_name }}</td>
                             </tr>
                         @empty
